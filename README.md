@@ -1,53 +1,46 @@
-# Swift iOS Repository Template
+# Finmo Design System
 
-Plantilla reutilizable para desarrollar aplicaciones **Swift/iOS** con GitHub, siguiendo convenciones de desarrollo, control de versiones e integración continua.
+Sistema de diseño de Finmo desarrollado con SwiftUI y distribuido mediante Swift Package Manager.
 
-## Características
+Su objetivo es proporcionar una identidad visual consistente y un conjunto de componentes reutilizables, facilitando el desarrollo y mantenimiento de la aplicación.
 
-- **GitFlow:** organización del desarrollo mediante ramas `main`, `develop` y ramas temporales.
-- **GitHub Issues:** plantillas para reportar bugs, solicitar funcionalidades y registrar tareas técnicas.
-- **Pull Requests:** plantilla para documentar cambios, causas de errores y validaciones.
-- **SwiftLint:** análisis estático con las reglas predeterminadas.
-- **GitHub Actions:** CI preparada para SwiftLint, compilación y tests de Xcode.
-- **Documentación:** convenciones y guía de configuración inicial.
+## Contenido
 
-## Uso
+- Colores y tokens semánticos.
+- Tipografías y estilos de texto.
+- Espaciados y dimensiones.
+- Formas, radios y sombras.
+- Componentes SwiftUI reutilizables.
+- Recursos gráficos.
 
-1. Seleccionar **Use this template → Create a new repository**.
-2. Clonar el repositorio y añadir el proyecto Xcode.
-3. Crear la rama `develop`.
-4. Configurar las variables de GitHub Actions y los Rulesets.
-5. Personalizar el README y comenzar el desarrollo.
+## Tecnologías
 
-Consulta [SETUP.md](docs/SETUP.md) para la configuración completa.
+- Swift.
+- SwiftUI.
+- Swift Package Manager.
+- XCTest.
+- SwiftLint.
+- GitHub Actions.
 
-## Estructura
+## Proyecto
 
-```text
-.github/
-├── ISSUE_TEMPLATE/
-│   ├── bug_report.yml
-│   ├── feature_request.yml
-│   └── task.yml
-├── workflows/
-│   └── ios-ci.yml
-└── pull_request_template.md
+Este repositorio forma parte de Finmo y se desarrolla de manera independiente a la aplicación principal.
 
-docs/
-└── SETUP.md
+- [Finmo — Aplicación iOS](https://github.com/laura-antelo/finmo-ios)
 
-.gitignore
-.swiftlint.yml
-CONTRIBUTING.md
-README.md
-```
+Ambos repositorios comparten un único GitHub Project para centralizar la planificación y el seguimiento del desarrollo.
 
-## Convenciones
+## Desarrollo
 
-Las convenciones de ramas, commits, Issues y Pull Requests están documentadas en [CONTRIBUTING.md](CONTRIBUTING.md).
+El sistema de diseño se desarrollará de forma incremental, siguiendo las Foundations y los componentes definidos en Figma.
 
-## Personalización
+Los componentes se incorporarán conforme sean necesarios en la aplicación.
 
-Esta plantilla proporciona la estructura inicial del repositorio. Cada aplicación deberá adaptar la configuración de Xcode, los workflows de CI y su documentación.
+**Estado:** En desarrollo inicial.
 
-Las configuraciones de GitHub que no se copian automáticamente se detallan en [SETUP.md](docs/SETUP.md).
+## Documentación
+
+- [Arquitectura](docs/architecture.md)
+- [Roadmap](docs/roadmap.md)
+- [Configuración del proyecto](docs/SETUP.md)
+- [Convenciones de desarrollo](CONTRIBUTING.md)
