@@ -1,155 +1,133 @@
-# Project Setup
+# Configuración del proyecto — Finmo Design System
 
-Guía de configuración inicial para nuevos proyectos Swift/iOS creados desde `github-repository-template`.
+## 1. Introducción
 
-## 1. Crear el repositorio
+Este documento describe la configuración del entorno de desarrollo y del repositorio FinmoDesignSystem.
 
-1. Abrir `github-repository-template`.
-2. Seleccionar **Use this template → Create a new repository**.
-3. Elegir nombre, descripción y visibilidad.
-4. Clonar el repositorio.
-5. Crear o incorporar el proyecto Xcode.
+El proyecto se desarrollará como un Swift Package independiente, consumido por la aplicación Finmo mediante Swift Package Manager.
 
-Comprobar que los archivos `.xcodeproj` o `.xcworkspace` necesarios están versionados.
+## 2. Requisitos
 
-## 2. Configurar GitFlow
+- macOS.
+- Xcode.
+- Swift.
+- Git.
+- SwiftLint.
 
-Crear la rama `develop` a partir de `main`.
+Las versiones mínimas de Swift, Xcode e iOS se establecerán durante la configuración inicial del paquete y deberán ser compatibles con la aplicación principal.
 
-Mantener:
+## 3. Organización local
 
-- `main`: código estable.
+Se recomienda mantener ambos repositorios dentro de un directorio común:
+
+```text
+FinmoDevelopment/
+├── finmo-ios/
+└── finmo-design-system/
+```
+
+Cada directorio corresponderá a un repositorio Git independiente.
+
+Opcionalmente se podrá utilizar un Workspace local de Xcode para facilitar el desarrollo conjunto.
+
+## 4. Configuración del Swift Package
+
+El paquete deberá disponer de:
+
+- Archivo `Package.swift`.
+- Producto de librería FinmoDesignSystem.
+- Target principal FinmoDesignSystem.
+- Target FinmoDesignSystemTests.
+- Plataforma mínima compatible con la aplicación.
+- Configuración de recursos cuando corresponda.
+
+El paquete no requerirá un proyecto `.xcodeproj` independiente para su funcionamiento.
+
+## 5. GitFlow
+
+El repositorio seguirá las convenciones de desarrollo establecidas para Finmo.
+
+- `main`: versiones estables.
 - `develop`: integración de cambios.
-- `feature/*`, `fix/*`, `docs/*`, `refactor/*`, `chore/*`: ramas temporales.
+- `feature/*`: nuevas funcionalidades.
+- `fix/*`: correcciones.
+- `docs/*`: documentación.
+- `refactor/*`: mejoras internas.
+- `chore/*`: mantenimiento y configuración.
 
 Consultar [CONTRIBUTING.md](../CONTRIBUTING.md) para las convenciones completas.
 
-## 3. Configurar GitHub Actions
+## 6. Integración con Finmo
 
-Acceder a:
-
-**Settings → Secrets and variables → Actions → Variables**
-
-Crear las variables:
-
-| Variable | Valor |
-|---|---|
-| `IOS_PROJECT` | Ruta relativa del archivo `.xcodeproj` |
-| `IOS_WORKSPACE` | Ruta relativa del `.xcworkspace`, si corresponde |
-| `IOS_SCHEME` | Scheme compartido de Xcode |
-| `IOS_DESTINATION` | Destino de simulador para ejecutar tests |
-
-Configurar `IOS_PROJECT` o `IOS_WORKSPACE`, según la estructura de la aplicación.
-
-Ejemplo:
+La aplicación consumirá el paquete mediante Swift Package Manager utilizando la URL del repositorio:
 
 ```text
-IOS_PROJECT = FinanceApp.xcodeproj
-IOS_SCHEME = FinanceApp
-IOS_DESTINATION = platform=iOS Simulator,name=iPhone 16,OS=latest
+https://github.com/laura-antelo/finmo-design-system.git
 ```
 
-Los valores deben adaptarse al proyecto y a los simuladores disponibles en el runner.
+Se utilizarán versiones publicadas del paquete para garantizar una integración estable.
 
-### Validación
+Durante el desarrollo conjunto se podrá utilizar temporalmente una copia local del paquete.
 
-Desde **Actions → iOS CI**, ejecutar manualmente el workflow.
+Las configuraciones dependientes de rutas locales específicas no deberán incorporarse al repositorio de la aplicación.
 
-Comprobar que:
+## 7. Integración continua
 
-- SwiftLint analiza el código.
-- Build compila correctamente.
-- Tests ejecuta las pruebas existentes.
+El workflow heredado de la plantilla deberá adaptarse a la estructura de un Swift Package.
 
-**Importante:** un job omitido (`Skipped`) no significa que se haya ejecutado correctamente. Si Build o Tests aparecen omitidos, revisar las variables y la configuración del proyecto.
+La integración continua deberá verificar:
 
-El workflow puede requerir ajustes para dependencias, versión de Xcode, firma o simuladores específicos.
+- Calidad del código mediante SwiftLint.
+- Resolución de dependencias.
+- Compilación del paquete.
+- Ejecución de pruebas automatizadas.
 
-## 4. Configurar Rulesets
+Cuando se utilicen APIs específicas de iOS, la compilación y las pruebas se realizarán mediante Xcode sobre un destino compatible.
 
-Los Rulesets del repositorio plantilla no se transfieren automáticamente.
+La configuración definitiva del workflow se establecerá después de crear el paquete.
 
-Acceder a:
+Los jobs omitidos no se considerarán validaciones satisfactorias.
 
-**Settings → Rules → Rulesets**
+## 8. Rulesets
 
-Crear:
+Se configurarán reglas de protección para las ramas `main` y `develop`.
 
-### Protect main
+Las reglas incluirán:
 
-- Target: `main`.
-- Enforcement: `Active`.
-- Restrict deletions.
-- Block force pushes.
-- Require a pull request before merging.
-- Required approvals: `0`.
-- Require conversation resolution before merging.
-- Merge methods permitidos: Merge y Squash.
+- Restricción de eliminación de ramas.
+- Bloqueo de force pushes.
+- Integración mediante Pull Requests.
+- Resolución de conversaciones antes del merge.
 
-### Protect develop
+Los status checks obligatorios se establecerán una vez validado el funcionamiento de la integración continua.
 
-Aplicar las mismas protecciones a `develop`.
+## 9. GitHub Project
 
-Una vez que la CI esté correctamente configurada y validada, establecer los status checks obligatorios.
+El repositorio compartirá el GitHub Project Finmo — iOS Development con `finmo-ios`.
 
-Verificar que las reglas se aplican efectivamente según la visibilidad del repositorio y el plan de GitHub.
+Las Issues relacionadas con Foundations, componentes reutilizables y recursos visuales se crearán en este repositorio.
 
-## 5. Configurar Labels
+Se mantendrán los estados, prioridades y convenciones del Project compartido.
 
-Las etiquetas personalizadas del repositorio plantilla no se copian automáticamente.
+## 10. Versionado
 
-Mantener las etiquetas predeterminadas de GitHub y añadir cuando corresponda:
+El paquete seguirá una estrategia de versionado semántico independiente de la aplicación.
 
-| Label | Descripción |
-|---|---|
-| `refactor` | Mejoras internas del código |
-| `chore` | Mantenimiento y configuración |
+Las versiones se publicarán mediante etiquetas Git y, cuando corresponda, GitHub Releases.
 
-Añadir etiquetas específicas de áreas o prioridades únicamente cuando sean necesarias.
+## 11. Checklist de configuración
 
-## 6. Configurar GitHub Projects
-
-Crear una copia del Project maestro y vincularla al repositorio.
-
-Campos recomendados:
-
-| Campo | Valores o tipo |
-|---|---|
-| Status | Todo, In Progress, In Review, Blocked, Done |
-| Priority | Urgent, High, Medium, Low |
-| Story Points | Number |
-| Start Date | Date |
-| End Date | Date |
-
-Las fechas de inicio y finalización representan **fechas reales**, no fechas previstas.
-
-Revisar las automatizaciones y las vinculaciones del Project después de copiarlo.
-
-## 7. Personalizar el README
-
-Sustituir el README de la plantilla por uno específico de la aplicación.
-
-Incluir cuando corresponda:
-
-- Descripción del proyecto.
-- Funcionalidades principales.
-- Tecnologías utilizadas.
-- Requisitos e instalación.
-- Capturas de pantalla.
-- Enlace al diseño de Figma.
-- Arquitectura y estructura del proyecto.
-- Licencia.
-
-## 8. Checklist final
-
-- [ ] Proyecto Xcode incorporado.
-- [ ] Rama `develop` creada.
-- [ ] Variables de Actions configuradas.
+- [ ] Rama develop creada.
+- [ ] Rulesets configurados.
+- [ ] Labels revisadas.
+- [ ] GitHub Project vinculado.
+- [ ] Documentación inicial incorporada.
+- [ ] Swift Package creado.
+- [ ] Target de librería configurado.
+- [ ] Target de pruebas configurado.
+- [ ] Workflow de integración continua adaptado.
 - [ ] SwiftLint validado.
-- [ ] Build ejecutada correctamente.
-- [ ] Tests ejecutados o ausencia de tests documentada.
-- [ ] Rulesets creados y verificados.
-- [ ] Etiquetas personalizadas revisadas.
-- [ ] GitHub Project vinculado, si corresponde.
-- [ ] README personalizado.
-- [ ] Archivos temporales y credenciales excluidos.
+- [ ] Compilación verificada.
+- [ ] Pruebas ejecutadas.
+- [ ] Primera versión publicada.
+- [ ] Integración con la aplicación verificada.
